@@ -1,8 +1,8 @@
 diff --git a/setup.py b/setup.py
-index a348dba..5d3703b 100755
+index a348dba..3a26b91 100755
 --- a/setup.py
 +++ b/setup.py
-@@ -5,17 +5,58 @@ from __future__ import print_function
+@@ -5,17 +5,59 @@ from __future__ import print_function
  import os
  import sysconfig
  
@@ -23,10 +23,7 @@ index a348dba..5d3703b 100755
 -import pvxslibs.path
 -import pvxslibs.version
 +_epics_path = os.environ['EPICS_BASE']
-+_pvxs_path = os.environ['PVXS']
-+_ta = os.environ['EPICS_HOST_ARCH']
-+_lib_dirs = [os.path.join(_epics_path, 'lib', _ta), os.path.join(_pvxs_path, 'lib', _ta)]
-+_rpaths = ['-Wl,-rpath,' + d for d in _lib_dirs]
++_epics_lib = os.path.join(_epics_path, 'lib', os.environ['EPICS_HOST_ARCH'])
  
 +if sys.platform == 'win32':
 +    _config = {
@@ -43,7 +40,7 @@ index a348dba..5d3703b 100755
 +        'CMPLR_CLASS': 'clang',
 +        'CPPFLAGS': [('darwin', None), ('UNIX', None)],
 +        'CXXFLAGS': [],
-+        'LDFLAGS': _rpaths,
++        'LDFLAGS': ['-Wl,-rpath,' + _epics_lib],
 +        'LDADD': [],
 +    }
 +else:
@@ -52,7 +49,7 @@ index a348dba..5d3703b 100755
 +        'CMPLR_CLASS': 'gcc',
 +        'CPPFLAGS': [('_GNU_SOURCE', None), ('_DEFAULT_SOURCE', None), ('linux', None), ('UNIX', None)],
 +        'CXXFLAGS': ['-g0'],
-+        'LDFLAGS': _rpaths,
++        'LDFLAGS': ['-Wl,-rpath,' + _epics_lib],
 +        'LDADD': ['m', 'rt', 'dl'],
 +    }
 +get_config_var = _config.get
@@ -61,13 +58,17 @@ index a348dba..5d3703b 100755
 +    os.path.join(_epics_path, 'include'),
 +    os.path.join(_epics_path, 'include', 'compiler', _config['CMPLR_CLASS']),
 +    os.path.join(_epics_path, 'include', 'os', _config['OS_CLASS']),
-+    os.path.join(_pvxs_path, 'include'),
 +]
-+library_dirs = _lib_dirs + [os.path.join(os.environ['PREFIX'], 'Library', 'lib')]
++library_dirs = [_epics_lib]
++# pvxs installs its headers and libraries into the standard conda directories,
++# which the Linux and macOS toolchains already search.
++if sys.platform == 'win32':
++    include_dirs.append(os.path.join(os.environ['PREFIX'], 'Library', 'include'))
++    library_dirs.append(os.path.join(os.environ['PREFIX'], 'Library', 'lib'))
  
  def get_numpy_include_dirs():
      return [numpy.get_include()]
-@@ -62,17 +103,15 @@ exts = cythonize([
+@@ -62,17 +104,15 @@ exts = cythonize([
              "src/pvxs_type.cpp",
              "src/pvxs_value.cpp",
          ],
@@ -88,7 +89,7 @@ index a348dba..5d3703b 100755
      ),
      Extension(
          name='p4p._gw',
-@@ -81,14 +120,12 @@ exts = cythonize([
+@@ -81,14 +121,12 @@ exts = cythonize([
              'src/pvxs_gw.cpp',
              'src/pvxs_odometer.cpp'
          ],
@@ -106,7 +107,7 @@ index a348dba..5d3703b 100755
      )
  ])
  
-@@ -96,9 +133,6 @@ with open(os.path.join(os.path.dirname(__file__), 'README.md')) as F:
+@@ -96,9 +134,6 @@ with open(os.path.join(os.path.dirname(__file__), 'README.md')) as F:
      long_description = F.read()
  
  install_requires = [
