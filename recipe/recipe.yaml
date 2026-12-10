@@ -34,7 +34,6 @@ requirements:
     - python
     - pip
     - setuptools
-    - setuptools_dso
     - cython
     - numpy
     - ply

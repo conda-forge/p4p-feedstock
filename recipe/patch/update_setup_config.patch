@@ -1,8 +1,14 @@
 diff --git a/setup.py b/setup.py
-index a348dba..1889af4 100755
+index a348dba..5d3703b 100755
 --- a/setup.py
 +++ b/setup.py
-@@ -9,13 +9,53 @@ from setuptools_dso import Extension, setup, cythonize
+@@ -5,17 +5,58 @@ from __future__ import print_function
+ import os
+ import sysconfig
+ 
+-from setuptools_dso import Extension, setup, cythonize
++from setuptools import Extension, setup
++from Cython.Build import cythonize
  
  import numpy
  
@@ -61,7 +67,7 @@ index a348dba..1889af4 100755
  
  def get_numpy_include_dirs():
      return [numpy.get_include()]
-@@ -62,17 +102,15 @@ exts = cythonize([
+@@ -62,17 +103,15 @@ exts = cythonize([
              "src/pvxs_type.cpp",
              "src/pvxs_value.cpp",
          ],
@@ -82,7 +88,7 @@ index a348dba..1889af4 100755
      ),
      Extension(
          name='p4p._gw',
-@@ -81,14 +119,12 @@ exts = cythonize([
+@@ -81,14 +120,12 @@ exts = cythonize([
              'src/pvxs_gw.cpp',
              'src/pvxs_odometer.cpp'
          ],
@@ -100,7 +106,7 @@ index a348dba..1889af4 100755
      )
  ])
  
-@@ -96,9 +132,6 @@ with open(os.path.join(os.path.dirname(__file__), 'README.md')) as F:
+@@ -96,9 +133,6 @@ with open(os.path.join(os.path.dirname(__file__), 'README.md')) as F:
      long_description = F.read()
  
  install_requires = [
