@@ -15,10 +15,9 @@ source:
       - patch/fix_sys_libs.patch
       - patch/update_setup_config.patch
       - patch/remove_pvxslibs.patch
-  - path: src
 
 build:
-  number: 4
+  number: 5
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --ignore-installed
   python:
     entry_points:
