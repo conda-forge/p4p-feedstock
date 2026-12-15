@@ -83,6 +83,15 @@ description = "Debug p4p-feedstock with variant linux_64_python3.14.____cp314t d
 [feature.build.tasks."inspect-linux_64_python3.14.____cp314t"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.14.____cp314t.yaml"
 description = "List contents of p4p-feedstock packages built for variant linux_64_python3.14.____cp314t"
+[feature.build.tasks."build-linux_64_python3.15.____cp315t"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_python3.15.____cp315t.yaml --target-platform linux-64"
+description = "Build p4p-feedstock with variant linux_64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."debug-linux_64_python3.15.____cp315t"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_python3.15.____cp315t.yaml --target-platform linux-64"
+description = "Debug p4p-feedstock with variant linux_64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_64_python3.15.____cp315t"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.15.____cp315t.yaml"
+description = "List contents of p4p-feedstock packages built for variant linux_64_python3.15.____cp315t"
 [feature.build.tasks."build-linux_aarch64_python3.11.____cpython"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_python3.11.____cpython.yaml --target-platform linux-aarch64"
 description = "Build p4p-feedstock with variant linux_aarch64_python3.11.____cpython directly (without setup scripts)"
@@ -128,6 +137,15 @@ description = "Debug p4p-feedstock with variant linux_aarch64_python3.14.____cp3
 [feature.build.tasks."inspect-linux_aarch64_python3.14.____cp314t"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_python3.14.____cp314t.yaml"
 description = "List contents of p4p-feedstock packages built for variant linux_aarch64_python3.14.____cp314t"
+[feature.build.tasks."build-linux_aarch64_python3.15.____cp315t"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_python3.15.____cp315t.yaml --target-platform linux-aarch64"
+description = "Build p4p-feedstock with variant linux_aarch64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."debug-linux_aarch64_python3.15.____cp315t"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_aarch64_python3.15.____cp315t.yaml --target-platform linux-aarch64"
+description = "Debug p4p-feedstock with variant linux_aarch64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_aarch64_python3.15.____cp315t"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_python3.15.____cp315t.yaml"
+description = "List contents of p4p-feedstock packages built for variant linux_aarch64_python3.15.____cp315t"
 [feature.build.tasks."build-osx_64_python3.11.____cpython"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/osx_64_python3.11.____cpython.yaml --target-platform osx-64"
 description = "Build p4p-feedstock with variant osx_64_python3.11.____cpython directly (without setup scripts)"
@@ -173,6 +191,15 @@ description = "Debug p4p-feedstock with variant osx_64_python3.14.____cp314t dir
 [feature.build.tasks."inspect-osx_64_python3.14.____cp314t"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_64_python3.14.____cp314t.yaml"
 description = "List contents of p4p-feedstock packages built for variant osx_64_python3.14.____cp314t"
+[feature.build.tasks."build-osx_64_python3.15.____cp315t"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/osx_64_python3.15.____cp315t.yaml --target-platform osx-64"
+description = "Build p4p-feedstock with variant osx_64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."debug-osx_64_python3.15.____cp315t"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_64_python3.15.____cp315t.yaml --target-platform osx-64"
+description = "Debug p4p-feedstock with variant osx_64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."inspect-osx_64_python3.15.____cp315t"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_64_python3.15.____cp315t.yaml"
+description = "List contents of p4p-feedstock packages built for variant osx_64_python3.15.____cp315t"
 [feature.build.tasks."build-osx_arm64_python3.11.____cpython"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/osx_arm64_python3.11.____cpython.yaml --target-platform osx-arm64"
 description = "Build p4p-feedstock with variant osx_arm64_python3.11.____cpython directly (without setup scripts)"
@@ -218,6 +245,15 @@ description = "Debug p4p-feedstock with variant osx_arm64_python3.14.____cp314t 
 [feature.build.tasks."inspect-osx_arm64_python3.14.____cp314t"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_python3.14.____cp314t.yaml"
 description = "List contents of p4p-feedstock packages built for variant osx_arm64_python3.14.____cp314t"
+[feature.build.tasks."build-osx_arm64_python3.15.____cp315t"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/osx_arm64_python3.15.____cp315t.yaml --target-platform osx-arm64"
+description = "Build p4p-feedstock with variant osx_arm64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."debug-osx_arm64_python3.15.____cp315t"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_arm64_python3.15.____cp315t.yaml --target-platform osx-arm64"
+description = "Debug p4p-feedstock with variant osx_arm64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."inspect-osx_arm64_python3.15.____cp315t"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_python3.15.____cp315t.yaml"
+description = "List contents of p4p-feedstock packages built for variant osx_arm64_python3.15.____cp315t"
 [feature.build.tasks."build-win_64_python3.11.____cpython"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_python3.11.____cpython.yaml --target-platform win-64"
 description = "Build p4p-feedstock with variant win_64_python3.11.____cpython directly (without setup scripts)"
@@ -263,6 +299,15 @@ description = "Debug p4p-feedstock with variant win_64_python3.14.____cp314t dir
 [feature.build.tasks."inspect-win_64_python3.14.____cp314t"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_python3.14.____cp314t.yaml"
 description = "List contents of p4p-feedstock packages built for variant win_64_python3.14.____cp314t"
+[feature.build.tasks."build-win_64_python3.15.____cp315t"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_python3.15.____cp315t.yaml --target-platform win-64"
+description = "Build p4p-feedstock with variant win_64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."debug-win_64_python3.15.____cp315t"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/win_64_python3.15.____cp315t.yaml --target-platform win-64"
+description = "Debug p4p-feedstock with variant win_64_python3.15.____cp315t directly (without setup scripts)"
+[feature.build.tasks."inspect-win_64_python3.15.____cp315t"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_python3.15.____cp315t.yaml"
+description = "List contents of p4p-feedstock packages built for variant win_64_python3.15.____cp315t"
 
 [environments]
 build = ["build"]
